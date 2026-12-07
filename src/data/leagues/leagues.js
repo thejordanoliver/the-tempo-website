@@ -45,7 +45,7 @@ export function leagueTabs(league) {
     )
   )
     tabs.push("standings");
-  if (["nba", "wnba", "mlb", "nfl", "cfb"].includes(league))
+  if (["nba", "wnba", "mlb", "nfl", "cfb", "nhl"].includes(league))
     tabs.push("playoffs");
   if (["mcbb", "wcbb"].includes(league)) tabs.push("bracket");
   if (
@@ -131,7 +131,7 @@ export function leagueResource(
       return `/api/standings/${league}/rankings` + query({ season });
     case "playoffs":
       return (
-        `/api/games/${leagueSports[league]}/${league}/playoffs` +
+        `/api/games/${leagueSports[league]}/${league === "mlb" ? "" : `${league}/`}playoffs` +
         query({ season })
       );
     case "bracket":

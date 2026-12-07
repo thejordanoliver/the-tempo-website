@@ -1,43 +1,18 @@
+import playerPlaceholderAsset from "../../assets/draft-player-placeholder.png";
+const playerPlaceholder = new URL(playerPlaceholderAsset, import.meta.url).href;
+import {
+  currentDraftPick,
+  draftPickStatus,
+  draftPosition,
+} from "../../data/leagues/draft.js";
 import { teamIdentity } from "../../data/teams/teamIdentity.js";
 import TeamLogo from "../teams/TeamLogo.jsx";
 import { Image } from "../ui/Image.jsx";
 import "./DraftList.css";
 
-const basketballPositions = {
-  1: "PG",
-  2: "SG",
-  3: "G",
-  5: "SF",
-  6: "PF",
-  7: "F",
-  9: "C",
-};
-const footballPositions = {
-  8: "QB",
-  9: "RB",
-  1: "WR",
-  7: "TE",
-  10: "FB",
-  46: "OT",
-  47: "OG",
-  91: "C",
-  32: "DT",
-  30: "LB",
-  264: "EDGE",
-  29: "CB",
-  36: "S",
-  96: "LS",
-  80: "PK",
-  94: "P",
-};
-
 export default function DraftList({ data, league }) {
   const teams = Array.isArray(data.teams) ? data.teams : [];
-  const currentPick =
-    data.current?.pickId ??
-    data.picks.find((pick) => pick.status === "ON_THE_CLOCK" && !pick.athlete)
-      ?.overall;
-  const positions = league === "nfl" ? footballPositions : basketballPositions;
+  const currentPick = currentDraftPick(data);
 
   return (
     <ol className="draft-list" aria-label="Draft picks">
@@ -47,14 +22,8 @@ export default function DraftList({ data, league }) {
           (item) => String(item.id) === String(pick.teamId),
         ) || { id: pick.teamId };
         const identity = teamIdentity(team, league);
-        const status =
-          pick.status === "PICK_IS_IN"
-            ? "PICK IS IN"
-            : currentPick != null &&
-                Number(currentPick) === Number(pick.overall)
-              ? "ON THE CLOCK"
-              : null;
-        const position = positions[athlete?.positionId] || athlete?.positionId;
+        const status = draftPickStatus(pick, currentPick);
+        const position = draftPosition(athlete, league);
         return (
           <li
             className="draft-card"
@@ -78,27 +47,34 @@ export default function DraftList({ data, league }) {
                           .join("") || "—"}
                       </span>
                       <Image
-                        src={athlete?.headshot}
+                        src={athlete?.headshot || playerPlaceholder}
                         alt={athlete ? `${athlete.name} headshot` : ""}
                         loading="lazy"
                       />
                     </span>
-                    <h3>{athlete?.name || "Selection pending"}</h3>
-                    {position && (
-                      <span className="draft-position">{position}</span>
-                    )}
+                    <div className="draft-player-info">
+                      <h3>{athlete?.name || "Awaiting selection"}</h3>
+                      <span className="draft-position">
+                        {athlete ? position || "N/A" : "Upcoming pick"}
+                      </span>
+                    </div>
                   </div>
                 )}
                 <span
                   className="draft-pick"
                   aria-label={`Overall pick ${pick.overall ?? pick.pick}`}
                 >
-                  #{pick.overall ?? pick.pick}
+                  <strong>#{pick.overall ?? pick.pick}</strong>
+                  <small>OVERALL</small>
                 </span>
               </div>
-              {!status && athlete && (
+              {!status && (
                 <p className="draft-details">
-                  {[athlete.college, athlete.height, athlete.weight]
+                  {[
+                    athlete?.college || "N/A",
+                    athlete?.height || "N/A",
+                    athlete?.weight || "N/A",
+                  ]
                     .filter(Boolean)
                     .map((value, index) => (
                       <span key={index}>{value}</span>
@@ -106,9 +82,11 @@ export default function DraftList({ data, league }) {
                 </p>
               )}
               <p className="draft-details">
+                <span className="draft-team-name">
+                  {team.name || identity.shortName}
+                </span>
                 <span>RD: {pick.round}</span>
                 <span>Pick: {pick.pick}</span>
-                <span>{team.name || identity.shortName}</span>
               </p>
               {pick.traded && pick.tradeNote && (
                 <p className="draft-trade">{pick.tradeNote}</p>

@@ -1,3 +1,8 @@
+import LeagueDraft from "../components/leagues/LeagueDraft.jsx";
+import { getDefaultDraftYear } from "../data/leagues/draft.js";
+import LeagueAwards from "../components/awards/LeagueAwards.jsx";
+import LeagueRecruiting from "../components/recruiting/LeagueRecruiting.jsx";
+import LeaguePlayoffs from "../components/leagues/LeaguePlayoffs.jsx";
 import { useState } from "react";
 
 import { Link, navigate } from "../app/router.jsx";
@@ -91,6 +96,8 @@ function ResourcePanel({
             />
           ) : tab === "news" ? (
             <LeagueNews data={data} />
+          ) : tab === "playoffs" && data?.rounds ? (
+            <LeaguePlayoffs data={data} league={league} />
           ) : ["scores", "fights", "playoffs", "bracket"].includes(tab) ? (
             <LeagueScores
               data={data}
@@ -152,13 +159,15 @@ export default function League({ search = "", signedIn = false }) {
   const season =
     Number.isInteger(requestedYear) &&
     requestedYear >= 1900 &&
-    requestedYear <= new Date().getFullYear() + 2
+    requestedYear <= new Date().getFullYear() + (tab === "recruits" ? 3 : 2)
       ? requestedYear
-      : tab === "draft" || tab === "transactions"
-        ? new Date().getFullYear()
-        : tab === "recruits"
-          ? new Date().getFullYear() + (new Date().getMonth() > 3 ? 1 : 0)
-          : defaultSeason(league);
+      : tab === "draft"
+        ? getDefaultDraftYear(league)
+        : tab === "transactions"
+          ? new Date().getFullYear()
+          : tab === "recruits"
+            ? new Date().getFullYear() + (new Date().getMonth() > 3 ? 1 : 0)
+            : defaultSeason(league);
   const page = Math.max(
     1,
     Math.min(Number.parseInt(params.get("page"), 10) || 1, 10000),
@@ -264,7 +273,8 @@ export default function League({ search = "", signedIn = false }) {
               onChange={(value) => update({ date: value, week: null })}
             />
           )}
-        {(yearTabs.includes(tab) ||
+        {((yearTabs.includes(tab) &&
+          !["recruits", "awards", "draft"].includes(tab)) ||
           (league === "ufc" && tab === "fights") ||
           (leagueSports[league] === "football" && tab === "scores")) && (
           <label>
@@ -333,6 +343,22 @@ export default function League({ search = "", signedIn = false }) {
           <div className="page-state">
             <Link to="/login/">Sign in to read discussions</Link>
           </div>
+        ) : tab === "draft" ? (
+          <LeagueDraft
+            key={league}
+            league={league}
+            season={season}
+            onYearChange={(value) => update({ season: value })}
+          />
+        ) : tab === "awards" ? (
+          <LeagueAwards key={league} league={league} />
+        ) : tab === "recruits" ? (
+          <LeagueRecruiting
+            key={league}
+            league={league}
+            season={season}
+            onYearChange={(value) => update({ season: value })}
+          />
         ) : (
           <ResourcePanel
             key={path}

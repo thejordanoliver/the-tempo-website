@@ -1,0 +1,119 @@
+.team-roster {
+  padding: 0 12px 20px;
+  font-family: var(--font);
+}
+.roster-section {
+  margin-bottom: 6px;
+}
+.roster-section > h3 {
+  margin: 0 0 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #888;
+  color: var(--text);
+  font: 500 20px var(--font);
+}
+.roster-player-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.roster-player-card {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  min-width: 0;
+  gap: 12px;
+}
+.roster-player-card:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+.roster-player-card:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.roster-player-avatar {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  padding-top: 4px;
+  border: 1px solid #888;
+  border-radius: 30px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.roster-player-avatar img {
+  display: block;
+  width: 50px;
+  height: 50px;
+  max-width: none;
+  object-fit: cover;
+}
+
+.roster-player-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font: 700 16px var(--font);
+}
+.roster-player-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.roster-player-number {
+  flex: none;
+  white-space: nowrap;
+}
+.roster-state {
+  padding: 24px 12px;
+  text-align: center;
+  color: var(--muted);
+}
+.roster-state h3 {
+  font: 700 20px var(--font);
+  color: var(--text);
+  margin: 0;
+}
+.roster-state button {
+  font: 500 14px var(--font);
+  border: 1px solid var(--text);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+}
+.roster-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.roster-skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  border-radius: 30px;
+  background: var(--line);
+}
+.roster-skeleton-name {
+  height: 16px;
+  flex: 1;
+  max-width: 180px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.roster-skeleton-number {
+  height: 16px;
+  width: 24px;
+  border-radius: 4px;
+  background: var(--line);
+  margin-left: auto;
+}

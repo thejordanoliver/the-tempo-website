@@ -57,3 +57,54 @@ Run `npm test` and `npm run build` after changing imports or moving files. No ho
 `useExploreBoard` loads account settings before enabling edits, serializes saves, sends `X-Tempo-User-Id` and the expected revision, and blocks saves after a 409 conflict until settings are reloaded. Failed saves keep local edits for retry. The page keys search and board instances by account, so pending responses and local edits cannot populate a different user's board. Widget configuration uses the same field names and six types as the app; flags the web board does not use are retained when saving.
 
 Widget data uses the shared request/session layer. Only Favorite Games subscribes to live game feeds, and only for its ten visible games. Unmounting or hiding the tab follows the shared sports socket lifecycle. Post creation is an explicit form action through the existing forum endpoint; previews and tests do not submit posts.
+
+## Playoff cards
+
+Website playoff cards mirror the app's `BracketCardStyles`, `BracketTeamRow`,
+`ByeTeamRow` and `BracketGameInfo`. Both card types keep the app's 216×140 geometry,
+10px padding and 8px corners. Matchups use 24px logos, trailing scheduled records
+or scores, and a 58px game-information column. Byes use a separate 40px logo row
+and BYE label without the matchup divider. Unknown teams use the shared Cloudinary team placeholder. ThemeSource switches the backend's light/dark team logos. Game selection
+and playoff rules stay in the backend; these components only format their data.
+
+## Recruiting
+
+`components/recruiting/LeagueRecruiting.jsx` owns the league recruiting view,
+Recruits/Teams pills, search, class selector and commitment filter. Requests use
+the shared `useResource`/session API lifecycle: `/api/recruits/{league}/{year}`,
+`/api/recruits/{league}/team/{year}` and `/api/teams/{league}`. No provider is
+queried in the browser. `data/recruiting.js` mirrors the app's industry-ranking,
+status and commitment view helpers, preserving the distinction between a
+commitment and a prediction. Recruit cards and team class cards mirror the app's
+Oswald typography, headshots, logo backgrounds, status badges and rank/stat rows.
+Theme colors follow the existing website preference. The recruiting class range
+matches the app (2010 through the current year plus three).
+
+## Awards archive
+
+`components/awards/LeagueAwards.jsx` mirrors the app's Players/Championships/Teams
+archive. College football and basketball expose school award totals; professional
+leagues show Players and Championships. Award options are shared with the app's
+`AWARD_CONFIG`. The archive loads all seasons instead of applying the league page's
+season picker. Requests use `useResource` for normalized backend award-seasons,
+award-seasons/schools and champions responses. `awardEntries.js` retains the app's
+winner naming, Super Bowl notes and school deduplication rules. Leader summaries,
+archive rows, skeletons and empty/error states follow the app's theme and sizing.
+
+## Draft views
+
+`LeagueDraft.jsx` mirrors the app's Draft List, Draft Board and Draft News views.
+Year, team, round and search controls filter normalized picks; current pick identity
+is resolved before filtering. Cards use the app's overall badge, player placeholder,
+status treatment and background team logo. `useDraftResource` keeps the last board
+visible during 10-second live refreshes and pauses refreshes while the page is hidden.
+Completed drafts do not poll. Requests stay in the shared session-aware API layer.
+
+## Team rosters
+
+`TeamRoster.jsx` renders the app's compact player cards and backend-defined section
+headings in place of the old metadata table. Headshots, names, jersey numbers and
+existing player links are retained. `roster.js` decodes the app's indexed-v1 roster
+representation and legacy sectioned responses, rejecting invalid indices rather
+than displaying the wrong player. Flat roster arrays remain supported. Loading
+uses matching player-card skeletons and both themes use the site tokens.

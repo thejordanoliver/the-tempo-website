@@ -1,9 +1,8 @@
+import TeamRoster, { RosterSkeleton } from "../components/teams/TeamRoster.jsx";
 import { useEffect, useState } from "react";
 
 import GameLocation from "../components/games/GameLocation.jsx";
 import ConferenceBadge from "../components/leagues/ConferenceBadge.jsx";
-import PlayerLink from "../components/players/PlayerLink.jsx";
-import { Image } from "../components/ui/Image.jsx";
 import { State } from "../components/ui/State.jsx";
 import { Table } from "../components/ui/Table.jsx";
 import { useResource } from "../hooks/useResource.js";
@@ -93,57 +92,13 @@ function TeamPanel({ league, id, tab, season, page, onPage, team }) {
   else if (tab === "forum")
     content = <LeagueRecords data={data} tab="forum" league={league} />;
   else if (tab === "roster") {
-    const players = Array.isArray(data) ? data : list(data?.players);
-    const sections = list(data?.sections).filter(
-      (section) => list(section.data).length,
+    content = (
+      <TeamRoster
+        data={data}
+        league={league}
+        onRetry={() => setVersion((value) => value + 1)}
+      />
     );
-    const groups = sections.length
-      ? sections
-      : [{ title: "Players", data: players }];
-    const college = ["cfb", "mcbb", "wcbb"].includes(league);
-    content =
-      players.length || sections.length ? (
-        groups.map((section) => (
-          <section className="league-table-section" key={section.title}>
-            <h3>{section.title}</h3>
-            <Table
-              headers={[
-                "#",
-                "Player",
-                "Position",
-                "Height",
-                "Weight",
-                college ? "Year" : "College",
-                "Hometown",
-              ]}
-              rows={section.data.map((player) => [
-                player.jersey_number,
-                <PlayerLink
-                  league={league}
-                  id={player.id || player.player_id}
-                  className="team-player"
-                >
-                  <span className="team-headshot">
-                    <Image src={player.headshot_url} loading="lazy" />
-                  </span>
-                  <span>{player.full_name || player.short_name}</span>
-                </PlayerLink>,
-                player.position,
-                player.height,
-                player.weight != null && player.weight !== ""
-                  ? `${player.weight} lbs`
-                  : null,
-                college
-                  ? player.experience_display || player.experience_abbr
-                  : player.college,
-                player.birth_display,
-              ])}
-            />
-          </section>
-        ))
-      ) : (
-        <State empty="No roster available." />
-      );
   } else if (tab === "stats") {
     const groups = Object.values(data?.stats || {}).filter(
       (group) => list(group?.stats).length,
@@ -224,7 +179,15 @@ function TeamPanel({ league, id, tab, season, page, onPage, team }) {
       <div className="league-panel-heading">
         <h2>{label(tab)}</h2>
       </div>
-      <State {...resource} onRetry={() => setVersion((v) => v + 1)} />
+      {tab === "roster" && loading ? (
+        <RosterSkeleton />
+      ) : (
+        <State
+          {...resource}
+          error={tab === "roster" && error ? "Couldn’t load roster." : error}
+          onRetry={() => setVersion((v) => v + 1)}
+        />
+      )}
       {!loading && !error && content}
       {!loading && !error && (more || page > 1) && (
         <div className="league-pagination">

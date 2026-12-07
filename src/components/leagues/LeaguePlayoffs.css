@@ -1,0 +1,234 @@
+.website-playoffs {
+  overflow: auto;
+  max-width: 100%;
+  padding: 12px 0 24px;
+  --playoff-subtext: #555;
+  --playoff-faded: #555;
+  --playoff-rule: #aaa;
+  --playoff-red: #c00;
+}
+:root[data-theme="dark"] .website-playoffs {
+  --playoff-subtext: #aaa;
+  --playoff-faded: #bbb;
+  --playoff-rule: #555;
+  --playoff-red: #ff4444;
+}
+.playoff-board {
+  position: relative;
+}
+.playoff-heading {
+  position: absolute;
+  top: 0;
+  width: 216px;
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+}
+.playoff-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: 216px;
+  height: 140px;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font);
+  border: 0;
+}
+.playoff-headline {
+  flex: none;
+  font-size: 10px;
+  line-height: 13px;
+  color: var(--playoff-subtext);
+  margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 400;
+}
+.playoff-card-body {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  min-height: 72px;
+  min-width: 0;
+}
+.playoff-teams {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding-right: 8px;
+  justify-content: center;
+  border-right: 0.5px solid var(--playoff-rule);
+}
+.playoff-team {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-height: 36px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+}
+.playoff-seed {
+  flex: none;
+  width: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--playoff-subtext);
+  font-weight: 500;
+}
+.playoff-team-logo {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.playoff-team-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.playoff-team-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.playoff-score,
+.playoff-record {
+  flex-shrink: 0;
+  min-width: 20px;
+  text-align: right;
+  font-weight: 500;
+}
+.playoff-record {
+  font-size: 12px;
+}
+.playoff-team.winner .playoff-team-name,
+.playoff-team.winner .playoff-score {
+  font-weight: 700;
+}
+.playoff-team.faded .playoff-team-name,
+.playoff-team.faded .playoff-score {
+  color: var(--playoff-faded);
+}
+.playoff-bye-team .playoff-seed {
+  width: 24px;
+  font-size: 16px;
+}
+.playoff-bye-team .playoff-team-logo {
+  width: 40px;
+  height: 40px;
+}
+.playoff-info {
+  box-sizing: border-box;
+  width: 58px;
+  flex: none;
+  min-height: 36px;
+  padding-left: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: normal;
+}
+.playoff-bye-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--playoff-subtext);
+}
+.playoff-status-stack {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  text-align: center;
+}
+.playoff-date {
+  font-size: 12px;
+  font-weight: 400;
+}
+.playoff-final,
+.playoff-clock {
+  color: var(--playoff-red);
+  font-size: 12px;
+  font-weight: 400;
+}
+.playoff-clock-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.playoff-clock-row > i {
+  width: 0.5px;
+  height: 12px;
+  margin: 0 4px;
+  background: var(--text);
+}
+.playoff-broadcast,
+.playoff-down-distance {
+  font-size: 10px;
+  color: var(--playoff-subtext);
+  text-align: center;
+}
+.playoff-down-distance {
+  font-weight: 500;
+}
+.playoff-broadcast {
+  padding: 0 4px;
+}
+.playoff-bases {
+  position: relative;
+  width: 30px;
+  height: 20px;
+  margin: 2px 0;
+}
+.playoff-bases i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--playoff-rule);
+  transform: rotate(45deg);
+}
+.playoff-bases .onThird {
+  left: 1px;
+  top: 10px;
+}
+.playoff-bases .onSecond {
+  left: 11px;
+  top: 0;
+}
+.playoff-bases .onFirst {
+  left: 21px;
+  top: 10px;
+}
+.playoff-bases .occupied {
+  background: var(--playoff-red);
+  border-color: var(--playoff-red);
+}
+.playoff-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.playoff-lines path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}

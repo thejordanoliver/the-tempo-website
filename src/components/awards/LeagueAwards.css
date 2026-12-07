@@ -1,0 +1,187 @@
+.league-awards {
+  padding: 12px 12px 20px;
+  font-family: var(--font);
+  --award-rule: #aaa;
+  --award-secondary: #555;
+}
+:root[data-theme="dark"] .league-awards {
+  --award-rule: #555;
+  --award-secondary: #bbb;
+}
+.award-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.award-view-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border-radius: 999px;
+}
+.award-view-tabs button {
+  flex: 1;
+  min-height: 40px;
+  padding: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: 500 14px var(--font);
+  cursor: pointer;
+}
+.award-view-tabs button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+.award-controls select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 32px 8px 12px;
+  background-color: var(--bg);
+  color: var(--text);
+  font: 500 16px var(--font);
+}
+.award-leaders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.award-leader {
+  flex: 1;
+  min-width: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 5px;
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+}
+.award-leader .team-logo,
+.award-leader .team-logo img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+.award-leader .team-logo {
+  margin-bottom: 2px;
+}
+.award-leader strong {
+  font: 700 22px/28px var(--font);
+}
+.award-leader > span {
+  font: 400 12px/16px var(--font);
+}
+.award-archive {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.award-archive-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: 0.5px solid var(--award-rule);
+  font: 500 12px/16px var(--font);
+  color: var(--award-secondary);
+}
+.award-archive-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 49px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  color: var(--text);
+}
+.award-archive-row:not(:last-child) {
+  border-bottom: 0.5px solid var(--award-rule);
+}
+.award-row-identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.award-row-identity > div {
+  min-width: 0;
+}
+.award-row-identity .team-logo,
+.award-row-identity .team-logo img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex: none;
+}
+.award-row-name {
+  display: block;
+  font: 500 16px/22px var(--font);
+  overflow-wrap: anywhere;
+}
+.award-row-detail {
+  display: block;
+  font: 400 14px/20px var(--font);
+  color: var(--award-secondary);
+}
+.award-row-value {
+  flex-shrink: 1;
+  text-align: right;
+  font: 500 16px/22px var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.award-state {
+  padding: 20px 14px;
+  background: var(--surface);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--award-secondary);
+  font: 400 14px/20px var(--font);
+}
+.award-state p {
+  margin-top: 0;
+}
+.award-state button {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--text);
+  border-radius: 8px;
+  color: var(--text);
+  font: 500 14px var(--font);
+  cursor: pointer;
+}
+.award-skeleton {
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.award-skeleton > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 12px;
+  border-bottom: 0.5px solid var(--award-rule);
+}
+.award-skeleton span {
+  width: 46%;
+  height: 16px;
+  background: var(--line);
+  border-radius: 4px;
+}
+.award-skeleton span:last-child {
+  width: 15%;
+}
