@@ -1,12 +1,12 @@
 # Website structure
 
-This repository is the browser-based React website. The Expo mobile app and the backend have separate repositories.
+This repository is the browser-based React and TypeScript website. The Expo mobile app and the backend have separate repositories.
 
 ## Source ownership
 
 | Directory                                      | Responsibility                                                                               |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `src/main.jsx`                                 | Browser entrypoint and root React render.                                                    |
+| `src/main.tsx`                                 | Browser entrypoint and root React render.                                                    |
 | `src/app/`                                     | App shell, history router, global theme state.                                               |
 | `src/pages/`                                   | Route-level composition and controls.                                                        |
 | `src/components/home/`                         | Favorites rail and league-grouped Home scores.                                               |
@@ -20,6 +20,7 @@ This repository is the browser-based React website. The Expo mobile app and the 
 | `src/services/`                                | Canonical session-aware HTTP layer and shared sports socket.                                 |
 | `src/data/`                                    | League, team and player metadata plus view-specific mapping of normalized backend responses. |
 | `src/utils/`                                   | Date formatting, safe media URLs and Home score grouping.                                    |
+| `src/types/`                                   | Shared TypeScript contracts for backend responses and view models.                           |
 | `src/styles/`                                  | Site-wide fonts, theme tokens and base layout.                                               |
 | `src/assets/`                                  | Imported league and team logos.                                                              |
 | `assets/`                                      | Existing public artwork, self-hosted fonts and licenses.                                     |
@@ -48,11 +49,11 @@ The root route directories, `index.html`, `web-assets/`, `.nojekyll` and legacy 
 
 Run `npm run format` to format the entire editable repository, and `npm run format:check` to verify it. Generated HTML and bundles, local state and dependencies are excluded. Scores, news, standings, stats and records have separate league components; static standings tables are shared without circular imports.
 
-Run `npm test` and `npm run build` after changing imports or moving files. No hosting configuration or production deployment is needed for source development.
+Run `npm run typecheck`, `npm test` and `npm run build` after changing imports or moving files. No hosting configuration or production deployment is needed for source development.
 
 ## Explore
 
-`src/pages/Explore.jsx` composes search and the widget board; `src/components/explore/` owns their presentation. `useExploreSearch` cancels superseded requests, waits 400 ms before searching, and scopes recent sports searches by account. Public fan profiles are in `src/pages/User.jsx`; only the backend's public fields are displayed.
+`src/pages/Explore.tsx` composes search and the widget board; `src/components/explore/` owns their presentation. `useExploreSearch` cancels superseded requests, waits 400 ms before searching, and scopes recent sports searches by account. Public fan profiles are in `src/pages/User.tsx`; only the backend's public fields are displayed.
 
 `useExploreBoard` loads account settings before enabling edits, serializes saves, sends `X-Tempo-User-Id` and the expected revision, and blocks saves after a 409 conflict until settings are reloaded. Failed saves keep local edits for retry. The page keys search and board instances by account, so pending responses and local edits cannot populate a different user's board. Widget configuration uses the same field names and six types as the app; flags the web board does not use are retained when saving.
 
@@ -69,11 +70,11 @@ and playoff rules stay in the backend; these components only format their data.
 
 ## Recruiting
 
-`components/recruiting/LeagueRecruiting.jsx` owns the league recruiting view,
+`components/recruiting/LeagueRecruiting.tsx` owns the league recruiting view,
 Recruits/Teams pills, search, class selector and commitment filter. Requests use
 the shared `useResource`/session API lifecycle: `/api/recruits/{league}/{year}`,
 `/api/recruits/{league}/team/{year}` and `/api/teams/{league}`. No provider is
-queried in the browser. `data/recruiting.js` mirrors the app's industry-ranking,
+queried in the browser. `data/recruiting.ts` mirrors the app's industry-ranking,
 status and commitment view helpers, preserving the distinction between a
 commitment and a prediction. Recruit cards and team class cards mirror the app's
 Oswald typography, headshots, logo backgrounds, status badges and rank/stat rows.
@@ -82,18 +83,18 @@ matches the app (2010 through the current year plus three).
 
 ## Awards archive
 
-`components/awards/LeagueAwards.jsx` mirrors the app's Players/Championships/Teams
+`components/awards/LeagueAwards.tsx` mirrors the app's Players/Championships/Teams
 archive. College football and basketball expose school award totals; professional
 leagues show Players and Championships. Award options are shared with the app's
 `AWARD_CONFIG`. The archive loads all seasons instead of applying the league page's
 season picker. Requests use `useResource` for normalized backend award-seasons,
-award-seasons/schools and champions responses. `awardEntries.js` retains the app's
+award-seasons/schools and champions responses. `awardEntries.ts` retains the app's
 winner naming, Super Bowl notes and school deduplication rules. Leader summaries,
 archive rows, skeletons and empty/error states follow the app's theme and sizing.
 
 ## Draft views
 
-`LeagueDraft.jsx` mirrors the app's Draft List, Draft Board and Draft News views.
+`LeagueDraft.tsx` mirrors the app's Draft List, Draft Board and Draft News views.
 Year, team, round and search controls filter normalized picks; current pick identity
 is resolved before filtering. Cards use the app's overall badge, player placeholder,
 status treatment and background team logo. `useDraftResource` keeps the last board
@@ -102,9 +103,9 @@ Completed drafts do not poll. Requests stay in the shared session-aware API laye
 
 ## Team rosters
 
-`TeamRoster.jsx` renders the app's compact player cards and backend-defined section
+`TeamRoster.tsx` renders the app's compact player cards and backend-defined section
 headings in place of the old metadata table. Headshots, names, jersey numbers and
-existing player links are retained. `roster.js` decodes the app's indexed-v1 roster
+existing player links are retained. `roster.ts` decodes the app's indexed-v1 roster
 representation and legacy sectioned responses, rejecting invalid indices rather
 than displaying the wrong player. Flat roster arrays remain supported. Loading
 uses matching player-card skeletons and both themes use the site tokens.

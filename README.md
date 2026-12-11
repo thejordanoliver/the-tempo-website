@@ -1,8 +1,10 @@
 # Tempo website
 
-React website for Tempo, hosted on GitHub Pages. The source lives in `src/`; the root HTML files and `web-assets/` are generated output. See [the architecture guide](docs/architecture.md) for file ownership and conventions.
+React and TypeScript website for Tempo, hosted on GitHub Pages. The source lives in `src/`; the root HTML files and `web-assets/` are generated output. See [the architecture guide](docs/architecture.md) for file ownership and conventions.
 
 ## Development
+
+Use Node.js 22.18 or newer to run the TypeScript scripts and tests.
 
 ```sh
 npm ci
@@ -58,9 +60,12 @@ Favorite games receive live backend game snapshots. The post widget opens a text
 ```sh
 npm run format
 npm run format:check
+npm run typecheck
 npm test
 npm run build
 ```
+
+The production build runs the TypeScript check before bundling the browser assets.
 
 Commit the source, package lockfile, generated root route HTML and `web-assets/`, then push. GitHub Pages should remain configured to publish `main` → `/(root)`. No separate build service or hosting subscription is needed. Font files and their licenses are self-hosted.
 

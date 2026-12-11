@@ -112,13 +112,6 @@ main {
 .skip:focus {
   top: 8px;
 }
-.hero {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 64px;
-  padding: 80px 28px;
-  align-items: center;
-}
 .eyebrow,
 .tempo-brand {
   font-size: 13px;
@@ -126,24 +119,6 @@ main {
   text-transform: uppercase;
   letter-spacing: 1.5px;
   color: var(--muted);
-}
-.hero h1 {
-  font-family: Oswald, Impact, sans-serif;
-  font-size: clamp(54px, 7.8vw, 96px);
-  line-height: 0.98;
-  letter-spacing: -1.5px;
-  max-width: 650px;
-}
-.hero .intro {
-  font-size: 21px;
-  color: var(--muted);
-  max-width: 480px;
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 26px;
 }
 .tempo-button {
   display: inline-flex;
@@ -162,118 +137,9 @@ main {
   color: var(--text);
   border: 1px solid var(--text);
 }
-.app-preview {
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 22px;
-  background: var(--surface);
-  box-shadow: 0 16px 50px #0000000d;
-  transform: rotate(2deg);
-}
-.preview-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: center;
-  padding-bottom: 18px;
-}
-.wordmark {
-  font:
-    700 34px Oswald,
-    Impact,
-    sans-serif;
-}
 .small {
   font-size: 13px;
   color: var(--muted);
-}
-.preview-tabs {
-  display: flex;
-  gap: 20px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 16px;
-  font-size: 14px;
-}
-.preview-tabs span {
-  padding: 8px 0;
-}
-.preview-tabs .selected {
-  border-bottom: 2px solid var(--text);
-}
-.preview-row {
-  display: grid;
-  grid-template-columns: 36px 1fr;
-  gap: 12px;
-  background: var(--bg);
-  padding: 17px 14px;
-  margin-bottom: 9px;
-  border-radius: 12px;
-}
-.preview-row b {
-  display: block;
-  font-weight: 500;
-  font-size: 18px;
-}
-.preview-row p {
-  font-size: 14px;
-  color: var(--muted);
-  margin: 3px 0 0;
-}
-.sport-icon {
-  font-size: 24px;
-  align-self: center;
-}
-.preview-bottom {
-  display: flex;
-  justify-content: space-around;
-  gap: 10px;
-  padding: 18px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-.section {
-  padding: 40px 28px 64px;
-  border-top: 1px solid var(--line);
-}
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 20px;
-}
-.section-heading p {
-  color: var(--muted);
-}
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-.feature {
-  padding: 24px;
-  background: var(--surface);
-  border-radius: 12px;
-}
-.feature .number {
-  font-family: Oswald, sans-serif;
-  font-size: 32px;
-  color: var(--muted);
-  margin-bottom: 20px;
-}
-.feature p {
-  color: var(--muted);
-  margin: 0;
-}
-.help-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 28px;
-}
-.help-row p {
-  color: var(--muted);
-  max-width: 600px;
-  margin: 0;
 }
 .site-footer {
   display: flex;
@@ -347,13 +213,6 @@ main {
 .draft-notice strong {
   display: block;
 }
-.preview-note {
-  margin: 14px 0 0;
-  font-size: 12px;
-  color: var(--muted);
-  text-align: center;
-}
-
 :root[data-theme="dark"] {
   --bg: #1d1d1d;
   --text: #fff;
@@ -365,40 +224,6 @@ main {
 }
 
 @media (max-width: 760px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 36px;
-    padding: 48px 20px;
-  }
-  .hero h1 {
-    max-width: 540px;
-  }
-  .app-preview {
-    transform: none;
-    max-width: 480px;
-    width: 100%;
-    justify-self: center;
-  }
-  .feature-grid {
-    grid-template-columns: 1fr;
-  }
-  .feature {
-    padding: 20px;
-  }
-  .feature .number {
-    font-size: 24px;
-    margin-bottom: 12px;
-  }
-  .section {
-    padding: 32px 20px 40px;
-  }
-  .section-heading,
-  .help-row {
-    display: block;
-  }
-  .help-row .tempo-button {
-    margin-top: 22px;
-  }
   .site-footer {
     padding: 20px;
   }
@@ -412,9 +237,6 @@ main {
     padding: 12px 20px;
     gap: 20px;
   }
-  .hero .intro {
-    font-size: 19px;
-  }
 }
 @media (max-width: 380px) {
   nav {
@@ -427,9 +249,6 @@ main {
   nav a:first-child {
     font-size: 31px;
   }
-  .actions {
-    flex-direction: column;
-  }
   .tempo-info {
     padding: 28px 16px;
   }
@@ -438,12 +257,6 @@ main {
   }
   .tempo-contact .tempo-button {
     width: 100%;
-  }
-  .hero {
-    padding: 36px 16px;
-  }
-  .hero h1 {
-    font-size: 56px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -457,7 +270,6 @@ main {
 @media print {
   nav,
   .skip,
-  .actions,
   .site-footer {
     display: none;
   }
@@ -1537,9 +1349,6 @@ nav a[aria-current="page"] {
 }
 button {
   cursor: pointer;
-}
-.app-preview {
-  transform: none;
 }
 @media (max-width: 600px) {
   .nav-links {

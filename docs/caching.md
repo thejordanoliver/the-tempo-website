@@ -13,7 +13,7 @@ The shared `sessionStore.request` caches successful JSON GET responses in memory
 | Users, favorites, feeds and forums                                                              | 15 seconds     | Fresh results only                            |
 | Explore favorite games                                                                          | 10 seconds     | Fresh results only                            |
 
-Policies are defined in `src/services/requestCache.js`. Unknown endpoints, authentication endpoints, widget layout settings, writes, and `refresh=1` requests bypass stored responses. Widget settings always fetch their latest revision before editing.
+Policies are defined in `src/services/requestCache.ts`. Unknown endpoints, authentication endpoints, widget layout settings, writes, and `refresh=1` requests bypass stored responses. Widget settings always fetch their latest revision before editing.
 
 At most 200 responses are retained, evicting the least recently used entries. Identical concurrent reads share a request; cancelling one view does not cancel other consumers. The last consumer cancels the transport. Errors and cancellations are not cached.
 
